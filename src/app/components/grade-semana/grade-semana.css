@@ -1,0 +1,26 @@
+.grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 colunas do mesmo tamanho */
+  gap: 12px;
+  padding: 16px;
+}
+
+.coluna h3 {
+  text-align: center;
+  font-size: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #eef2f7;
+}
+
+.livre {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+}
