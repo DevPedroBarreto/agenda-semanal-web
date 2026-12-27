@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Compromisso, Dia } from '../../models/compromisso';
+import { CompromissoService } from '../../services/compromisso-service';
 
 @Component({
   imports: [],
@@ -7,70 +8,30 @@ import { Compromisso, Dia } from '../../models/compromisso';
   styleUrl: './grade-semana.css',
   templateUrl: './grade-semana.html',
 })
-export class GradeSemana {
+export class GradeSemana implements OnInit {
+  private service = inject(CompromissoService); // pede o service ao Angular
+
   dias: Dia[] = ['SEGUNDA', 'TERCA', 'QUARTA', 'QUINTA', 'SEXTA', 'SABADO', 'DOMINGO'];
 
-  semana: Compromisso[] = [
-    {
-      id: 1,
-      titulo: 'Trabalho',
-      dia: 'SEGUNDA',
-      inicio: '07:00:00',
-      fim: '17:00:00',
-      categoria: 'PROFISSIONAL',
-    },
+  semana = signal<Compromisso[]>([]); // começa vazia; os dados chegam da API
+  carregando = signal(true);
+  erro = signal('');
 
-    {
-      id: 2,
-      titulo: 'Faculdade',
-      dia: 'TERCA',
-      inicio: '17:40:00',
-      fim: '18:40:00',
-      categoria: 'ESTUDOS',
-    },
+  ngOnInit(): void {
+    // roda quando o componente aparece na tela
+    this.service.listar().subscribe({
+      next: (lista) => {
+        this.semana.set(lista);
+        this.carregando.set(false);
+      },
+      error: () => {
+        this.erro.set('Não foi possível carregar a agenda. A API está ligada?');
+        this.carregando.set(false);
+      },
+    });
+  }
 
-    {
-      id: 3,
-      titulo: 'Campo',
-      dia: 'QUARTA',
-      inicio: '19:00:00',
-      fim: '21:00:00',
-      categoria: 'ESPIRITUAL',
-    },
-    {
-      id: 4,
-      titulo: 'Pedalar',
-      dia: 'QUINTA',
-      inicio: '19:00:00',
-      fim: '21:00:00',
-      categoria: 'ATIVIDADE_FISICA',
-    },
-    {
-      id: 5,
-      titulo: 'Nadar',
-      dia: 'SEXTA',
-      inicio: '19:00:00',
-      fim: '21:00:00',
-      categoria: 'ATIVIDADE_FISICA',
-    },
-    {
-      id: 6,
-      titulo: 'Campo',
-      dia: 'SABADO',
-      inicio: '09:15:00',
-      fim: '11:00:00',
-      categoria: 'ESPIRITUAL',
-    },
-    {
-      id: 7,
-      titulo: 'Campo',
-      dia: 'DOMINGO',
-      inicio: '09:15:00',
-      fim: '11:00:00',
-      categoria: 'ESPIRITUAL',
-    },
-  ];
   doDia(dia: Dia): Compromisso[] {
-    return this.semana.filter((c) => c.dia === dia);
+    return this.semana().filter((c) => c.dia === dia); // semana() com parênteses: lê o valor
   }
 }

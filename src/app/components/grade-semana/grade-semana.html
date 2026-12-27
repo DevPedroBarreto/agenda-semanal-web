@@ -1,16 +1,22 @@
-<div class="grade">
-  @for (dia of dias; track dia) {
-    <div class="coluna">
-      <h3>{{ dia }}</h3>
+@if (carregando()) {
+  <p class="aviso">Carregando...</p>
+} @else if (erro()) {
+  <p class="aviso erro">{{ erro() }}</p>
+} @else {
+  <div class="grade">
+    @for (dia of dias; track dia) {
+      <div class="coluna">
+        <h3>{{ dia }}</h3>
 
-      @for (c of doDia(dia); track c.id) {
-        <div class="card">
-          <strong>{{ c.titulo }}</strong>
-          <span>{{ c.inicio.slice(0, 5) }} - {{ c.fim.slice(0, 5) }}</span>
-        </div>
-      } @empty {
-        <p class="livre">Livre</p>
-      }
-    </div>
-  }
-</div>
+        @for (c of doDia(dia); track c.id) {
+          <div class="card">
+            <strong>{{ c.titulo }}</strong>
+            <span>{{ c.inicio.slice(0, 5) }} - {{ c.fim.slice(0, 5) }}</span>
+          </div>
+        } @empty {
+          <p class="livre">Livre</p>
+        }
+      </div>
+    }
+  </div>
+}
