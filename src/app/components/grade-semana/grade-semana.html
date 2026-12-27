@@ -1,3 +1,34 @@
+<form class="formulario" (ngSubmit)="salvar()">
+  <input name="titulo" [(ngModel)]="novo.titulo" placeholder="Título" />
+
+  <select name="dia" [(ngModel)]="novo.dia">
+    @for (d of dias; track d) {
+      <option [value]="d">{{ d }}</option>
+    }
+  </select>
+
+  <input type="time" name="inicio" [(ngModel)]="novo.inicio" />
+  <input type="time" name="fim" [(ngModel)]="novo.fim" />
+
+  <select name="categoria" [(ngModel)]="novo.categoria">
+    @for (cat of categorias; track cat) {
+      <option [value]="cat">{{ cat }}</option>
+    }
+  </select>
+
+  <button type="submit">Adicionar</button>
+</form>
+
+<!-- ← NOVO: os erros do formulário -->
+@if (errosForm().length > 0) {
+  <ul class="erros-form">
+    @for (msg of errosForm(); track msg) {
+      <li>{{ msg }}</li>
+    }
+  </ul>
+}
+
+<!-- a grade, como antes, com o botão de apagar em cada card -->
 @if (carregando()) {
   <p class="aviso">Carregando...</p>
 } @else if (erro()) {
@@ -10,6 +41,7 @@
 
         @for (c of doDia(dia); track c.id) {
           <div class="card">
+            <button class="apagar" (click)="apagar(c.id)" title="Apagar">✕</button>
             <strong>{{ c.titulo }}</strong>
             <span>{{ c.inicio.slice(0, 5) }} - {{ c.fim.slice(0, 5) }}</span>
           </div>

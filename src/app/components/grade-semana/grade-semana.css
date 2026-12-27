@@ -32,3 +32,52 @@
 .erro {
   color: #c0392b;
 }
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+}
+
+.formulario input,
+.formulario select,
+.formulario button {
+  padding: 8px;
+  border: 1px solid #ccd5df;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.formulario button {
+  background: #2f6feb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.erros-form {
+  margin: 0 16px;
+  padding: 10px 28px;
+  background: #fdecea;
+  color: #c0392b;
+  border-radius: 6px;
+}
+
+.card {
+  position: relative; /* para posicionar o ✕ no canto */
+}
+
+.apagar {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: none;
+  color: #888;
+  cursor: pointer;
+}
+
+.apagar:hover {
+  color: #c0392b;
+}
