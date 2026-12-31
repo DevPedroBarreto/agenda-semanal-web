@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Compromisso, CompromissoRequest } from '../models/compromisso';
+import { Compromisso, CompromissoRequest, ResumoHoras } from '../models/compromisso';
 
 @Injectable({ providedIn: 'root' })
 export class CompromissoService {
@@ -13,10 +13,15 @@ export class CompromissoService {
   }
 
   criar(novo: CompromissoRequest): Observable<Compromisso> {
-    return this.http.post<Compromisso>(this.api, novo); // POST /compromissos, com o JSON no corpo
+    return this.http.post<Compromisso>(this.api, novo);
   }
 
   deletar(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.api}/${id}`); // DELETE /compromissos/5
+    return this.http.delete<void>(`${this.api}/${id}`);
+  }
+
+  resumo(): Observable<ResumoHoras> {
+    // ← NOVO
+    return this.http.get<ResumoHoras>(`${this.api}/resumo`); // GET /compromissos/resumo
   }
 }

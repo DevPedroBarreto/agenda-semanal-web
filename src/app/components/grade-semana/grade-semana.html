@@ -3,7 +3,7 @@
 
   <select name="dia" [(ngModel)]="novo.dia">
     @for (d of dias; track d) {
-      <option [value]="d">{{ d }}</option>
+      <option [value]="d">{{ nomesDias[d] }}</option>
     }
   </select>
 
@@ -12,14 +12,13 @@
 
   <select name="categoria" [(ngModel)]="novo.categoria">
     @for (cat of categorias; track cat) {
-      <option [value]="cat">{{ cat }}</option>
+      <option [value]="cat">{{ nomesCategorias[cat] }}</option>
     }
   </select>
 
   <button type="submit">Adicionar</button>
 </form>
 
-<!-- ← NOVO: os erros do formulário -->
 @if (errosForm().length > 0) {
   <ul class="erros-form">
     @for (msg of errosForm(); track msg) {
@@ -28,7 +27,22 @@
   </ul>
 }
 
-<!-- a grade, como antes, com o botão de apagar em cada card -->
+<!-- O resumo de horas, que também serve de legenda das cores -->
+@if (resumo(); as r) {
+  <div class="resumo">
+    @for (cat of categorias; track cat) {
+      <div [class]="'resumo-item cat-' + cat">
+        <span>{{ nomesCategorias[cat] }}</span>
+        <strong>{{ r[cat].toFixed(1) }} h</strong>
+      </div>
+    }
+    <div class="resumo-item total">
+      <span>Total</span>
+      <strong>{{ totalHoras().toFixed(1) }} h</strong>
+    </div>
+  </div>
+}
+
 @if (carregando()) {
   <p class="aviso">Carregando...</p>
 } @else if (erro()) {
@@ -37,13 +51,14 @@
   <div class="grade">
     @for (dia of dias; track dia) {
       <div class="coluna">
-        <h3>{{ dia }}</h3>
+        <h3>{{ nomesDias[dia] }}</h3>
 
         @for (c of doDia(dia); track c.id) {
-          <div class="card">
+          <div [class]="'card cat-' + c.categoria">
             <button class="apagar" (click)="apagar(c.id)" title="Apagar">✕</button>
             <strong>{{ c.titulo }}</strong>
             <span>{{ c.inicio.slice(0, 5) }} - {{ c.fim.slice(0, 5) }}</span>
+            <small>{{ nomesCategorias[c.categoria] }}</small>
           </div>
         } @empty {
           <p class="livre">Livre</p>

@@ -26,3 +26,4 @@ export interface ErroResponse {
   erro: string;
   detalhes: string[];
 }
+export type ResumoHoras = Record<Categoria, number>;
