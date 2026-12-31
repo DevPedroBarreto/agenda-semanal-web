@@ -24,3 +24,108 @@
   color: #999;
   font-size: 13px;
 }
+.aviso {
+  text-align: center;
+  padding: 24px;
+}
+
+.erro {
+  color: #c0392b;
+}
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+}
+
+.formulario input,
+.formulario select,
+.formulario button {
+  padding: 8px;
+  border: 1px solid #ccd5df;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.formulario button {
+  background: #2f6feb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.erros-form {
+  margin: 0 16px;
+  padding: 10px 28px;
+  background: #fdecea;
+  color: #c0392b;
+  border-radius: 6px;
+}
+
+.card {
+  position: relative; /* para posicionar o ✕ no canto */
+}
+
+.apagar {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: none;
+  color: #888;
+  cursor: pointer;
+}
+
+.apagar:hover {
+  color: #c0392b;
+}
+
+/* as cores de cada categoria (servem para os cards e para o resumo) */
+.cat-PROFISSIONAL {
+  background: #e3edff;
+  border-left: 4px solid #2f6feb;
+}
+.cat-ESPIRITUAL {
+  background: #f1e9ff;
+  border-left: 4px solid #8250df;
+}
+.cat-ATIVIDADE_FISICA {
+  background: #e6f6ea;
+  border-left: 4px solid #1a7f37;
+}
+.cat-ESTUDOS {
+  background: #fff4d6;
+  border-left: 4px solid #bf8700;
+}
+
+.card small {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #555;
+}
+
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.resumo-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.resumo-item strong {
+  font-size: 18px;
+}
+
+.total {
+  background: #1f2933;
+  color: white;
+}
