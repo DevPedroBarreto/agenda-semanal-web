@@ -129,3 +129,26 @@
   background: #1f2933;
   color: white;
 }
+
+.editar {
+  position: absolute;
+  top: 4px;
+  right: 26px; /* à esquerda do ✕ */
+  border: none;
+  background: none;
+  color: #888;
+  cursor: pointer;
+}
+
+.editar:hover {
+  color: #2f6feb;
+}
+
+.card.editando {
+  outline: 3px solid #2f6feb; /* destaca o card em edição */
+}
+
+.formulario .cancelar {
+  background: #e5e7eb;
+  color: #1f2933;
+}
