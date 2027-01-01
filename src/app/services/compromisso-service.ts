@@ -2,11 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Compromisso, CompromissoRequest, ResumoHoras } from '../models/compromisso';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class CompromissoService {
   private http = inject(HttpClient);
-  private api = 'http://localhost:8080/compromissos';
+  private api = `${environment.apiUrl}/compromissos`;
 
   listar(): Observable<Compromisso[]> {
     return this.http.get<Compromisso[]>(this.api);
