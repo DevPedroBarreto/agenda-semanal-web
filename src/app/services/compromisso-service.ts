@@ -20,6 +20,9 @@ export class CompromissoService {
   deletar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.api}/${id}`);
   }
+  atualizar(id: number, dados: CompromissoRequest): Observable<Compromisso> {
+    return this.http.put<Compromisso>(`${this.api}/${id}`, dados); // PUT /compromissos/5
+  }
 
   resumo(): Observable<ResumoHoras> {
     // ← NOVO

@@ -24,16 +24,15 @@ export class GradeSemana implements OnInit {
   dias: Dia[] = ['SEGUNDA', 'TERCA', 'QUARTA', 'QUINTA', 'SEXTA', 'SABADO', 'DOMINGO'];
   categorias: Categoria[] = ['PROFISSIONAL', 'ESPIRITUAL', 'ATIVIDADE_FISICA', 'ESTUDOS'];
 
-  nomesDias = NOMES_DIAS; // ← NOVO: para o template usar os nomes bonitos
-  nomesCategorias = NOMES_CATEGORIAS; // ← NOVO
+  nomesDias = NOMES_DIAS;
+  nomesCategorias = NOMES_CATEGORIAS;
 
   semana = signal<Compromisso[]>([]);
   carregando = signal(true);
   erro = signal('');
 
-  resumo = signal<ResumoHoras | null>(null); // ← NOVO: null = ainda não chegou
+  resumo = signal<ResumoHoras | null>(null);
 
-  // ← NOVO: um valor CALCULADO a partir de outro signal
   totalHoras = computed(() => {
     const r = this.resumo();
     return r ? Object.values(r).reduce((soma, horas) => soma + horas, 0) : 0;
@@ -41,6 +40,9 @@ export class GradeSemana implements OnInit {
 
   novo: CompromissoRequest = this.formularioVazio();
   errosForm = signal<string[]>([]);
+
+  // O id do compromisso em edição (null = criando um novo)
+  editandoId = signal<number | null>(null);
 
   ngOnInit(): void {
     this.carregar();
@@ -57,14 +59,19 @@ export class GradeSemana implements OnInit {
         this.carregando.set(false);
       },
     });
-    this.service.resumo().subscribe((r) => this.resumo.set(r)); // ← NOVO: o resumo também se atualiza
+    this.service.resumo().subscribe((r) => this.resumo.set(r));
   }
 
   salvar(): void {
-    this.service.criar(this.novo).subscribe({
+    const id = this.editandoId();
+
+    // editando? PUT. Criando? POST. Os dois devolvem Observable<Compromisso>
+    const requisicao =
+      id !== null ? this.service.atualizar(id, this.novo) : this.service.criar(this.novo);
+
+    requisicao.subscribe({
       next: () => {
-        this.novo = this.formularioVazio();
-        this.errosForm.set([]);
+        this.cancelar(); // limpa o formulário e sai do modo edição
         this.carregar();
       },
       error: (e: HttpErrorResponse) => {
@@ -78,11 +85,36 @@ export class GradeSemana implements OnInit {
     });
   }
 
+  // joga os dados do card no formulário
+  editar(c: Compromisso): void {
+    this.editandoId.set(c.id);
+    this.errosForm.set([]);
+    this.novo = {
+      titulo: c.titulo,
+      dia: c.dia,
+      inicio: c.inicio.slice(0, 5), // "07:00:00" → "07:00", o formato do <input type="time">
+      fim: c.fim.slice(0, 5),
+      categoria: c.categoria,
+    };
+  }
+
+  // desiste da edição
+  cancelar(): void {
+    this.editandoId.set(null);
+    this.novo = this.formularioVazio();
+    this.errosForm.set([]);
+  }
+
   apagar(id: number): void {
     if (!confirm('Apagar este compromisso?')) {
       return;
     }
-    this.service.deletar(id).subscribe(() => this.carregar());
+    this.service.deletar(id).subscribe(() => {
+      if (this.editandoId() === id) {
+        this.cancelar(); // ← NOVO: apagou o que estava editando? sai do modo edição
+      }
+      this.carregar();
+    });
   }
 
   doDia(dia: Dia): Compromisso[] {
