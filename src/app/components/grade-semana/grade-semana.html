@@ -16,7 +16,13 @@
     }
   </select>
 
-  <button type="submit">Adicionar</button>
+  <!-- texto do botão muda conforme o modo -->
+  <button type="submit">{{ editandoId() !== null ? 'Salvar alterações' : 'Adicionar' }}</button>
+
+  <!-- o Cancelar só aparece editando -->
+  @if (editandoId() !== null) {
+    <button type="button" class="cancelar" (click)="cancelar()">Cancelar</button>
+  }
 </form>
 
 @if (errosForm().length > 0) {
@@ -27,7 +33,6 @@
   </ul>
 }
 
-<!-- O resumo de horas, que também serve de legenda das cores -->
 @if (resumo(); as r) {
   <div class="resumo">
     @for (cat of categorias; track cat) {
@@ -54,7 +59,9 @@
         <h3>{{ nomesDias[dia] }}</h3>
 
         @for (c of doDia(dia); track c.id) {
-          <div [class]="'card cat-' + c.categoria">
+          <!--  [class.editando] liga a classe quando o card é o que está em edição -->
+          <div [class]="'card cat-' + c.categoria" [class.editando]="editandoId() === c.id">
+            <button class="editar" (click)="editar(c)" title="Editar">✎</button>
             <button class="apagar" (click)="apagar(c.id)" title="Apagar">✕</button>
             <strong>{{ c.titulo }}</strong>
             <span>{{ c.inicio.slice(0, 5) }} - {{ c.fim.slice(0, 5) }}</span>
